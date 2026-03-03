@@ -1,0 +1,1116 @@
+<!doctype html>
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>ILYPC – Unidad 2 | Comandos y Procedimientos</title>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --card: #ffffff;
+        --text: #101828;
+        --muted: #475467;
+        --brand: #123a7a;
+        --brand2: #0b2957;
+        --line: #e4e7ec;
+        --shadow: 0 6px 20px rgba(16, 24, 40, 0.08);
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Arial,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 20px 18px;
+        background: linear-gradient(180deg, var(--brand2), var(--brand));
+        color: #fff;
+        overflow: auto;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 10px 18px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        margin-bottom: 14px;
+      }
+      .brand img {
+        width: 54px;
+        height: auto;
+      }
+      .brand .t1 {
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      .brand .t2 {
+        opacity: 0.9;
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .nav h3 {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 18px 10px 8px;
+        opacity: 0.9;
+      }
+      .nav a {
+        display: block;
+        padding: 10px 12px;
+        margin: 4px 6px;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 14px;
+        line-height: 1.2;
+        opacity: 0.95;
+      }
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.12);
+        text-decoration: none;
+      }
+      .nav a.small {
+        font-size: 13px;
+        opacity: 0.9;
+        padding: 9px 12px;
+      }
+      .content {
+        padding: 32px 20px 60px;
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      header.top {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 18px 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      header.top h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+      header.top p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .pillrow {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .pill {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .toggle input {
+        accent-color: var(--brand);
+      }
+      .section {
+        margin-top: 22px;
+      }
+      .section h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        color: var(--brand2);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin: 14px 0;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 8px 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .meta b {
+        color: var(--text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 14px;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: relative;
+          height: auto;
+        }
+        .content {
+          padding: 18px 14px 50px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: #fff;
+        margin-top: 10px;
+      }
+
+      details > summary {
+        cursor: pointer;
+      }
+      details[open] > summary ~ * {
+        animation: details-sweep 0.35s ease;
+        transform-origin: top;
+      }
+      @keyframes details-sweep {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--brand2);
+      }
+      ul {
+        margin: 8px 0 2px 18px;
+      }
+      img.scenario {
+        width: 92%;
+        max-width: 760px;
+        height: auto;
+        margin: 10px auto;
+        display: block;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .foot {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      /* Print-friendly */
+      @media print {
+        body {
+          background: #fff;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+        header.top,
+        .card {
+          box-shadow: none;
+        }
+        .toggle {
+          display: none;
+        }
+        a {
+          text-decoration: none;
+          color: #000;
+        }
+      }
+      .pilas-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: linear-gradient(135deg, var(--brand), var(--brand2));
+        color: #fff;
+        font-weight: 600;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .grid > div:first-child {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-footer {
+        margin-top: auto;
+        padding-top: 18px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .pilas-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 24, 40, 0.15);
+        text-decoration: none;
+      }
+
+      .pilas-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img alt="UNAHUR" src="assets/unahur.png" />
+          <div>
+            <div class="t1">ILYPC</div>
+            <div class="t2">Unidad 2 · P2</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <h3>Contenido</h3>
+          <a href="#intro">Introducción</a>
+          <details
+            open="True"
+            style="
+              margin: 10px 6px 0;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              padding: 6px 8px;
+            "
+          >
+            <summary
+              style="
+                cursor: pointer;
+                font-weight: 700;
+                font-size: 14px;
+                color: #fff;
+                list-style: none;
+              "
+            >
+              2.1 Secuencia
+            </summary>
+            <div style="margin-top: 6px">
+              <a class="small" href="#u21" style="margin-left: 0">Ir a 2.1</a
+              ><a class="small" href="#e1">Ejercicio 1 · Lita</a
+              ><a class="small" href="#e2">Ejercicio 2 · Lita</a
+              ><a class="small" href="#e3">Ejercicio 3 · Duba</a
+              ><a class="small" href="#e4">Ejercicio 4 · Chuy</a
+              ><a class="small" href="#e5">Ejercicio 5 · Capy</a
+              ><a class="small" href="#e6">Ejercicio 6 · Mánic</a>
+            </div>
+          </details>
+          <details
+            open="True"
+            style="
+              margin: 10px 6px 0;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              padding: 6px 8px;
+            "
+          >
+            <summary
+              style="
+                cursor: pointer;
+                font-weight: 700;
+                font-size: 14px;
+                color: #fff;
+                list-style: none;
+              "
+            >
+              2.2 Procedimientos
+            </summary>
+            <div style="margin-top: 6px">
+              <a class="small" href="#u22" style="margin-left: 0">Ir a 2.2</a
+              ><a class="small" href="#e7">Ejercicio 7 · Chuy</a
+              ><a class="small" href="#e8">Ejercicio 8 · Lita</a
+              ><a class="small" href="#e9">Ejercicio 9 · Chuy</a
+              ><a class="small" href="#e10">Ejercicio 10 · Capy</a
+              ><a class="small" href="#e11">Ejercicio 11 · Mánic</a
+              ><a class="small" href="#e12">Ejercicio 12 · Duba</a
+              ><a class="small" href="#e13">Ejercicio 13 · Yvoty</a
+              ><a class="small" href="#e14">Ejercicio 14 · Mánic</a>
+            </div>
+          </details>
+          <details
+            open="True"
+            style="
+              margin: 10px 6px 0;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              padding: 6px 8px;
+            "
+          >
+            <summary
+              style="
+                cursor: pointer;
+                font-weight: 700;
+                font-size: 14px;
+                color: #fff;
+                list-style: none;
+              "
+            >
+              Integrador
+            </summary>
+            <div style="margin-top: 6px">
+              <a class="small" href="#u2int" style="margin-left: 0"
+                >Ir a Integrador</a
+              ><a class="small" href="#e15">Ejercicio 15 · Chuy</a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <main class="content">
+        <section class="card" id="intro">
+          <h2>ILYPC – Unidad 2 · Comandos y Procedimientos</h2>
+          <div class="toolbar">
+            <label
+              >Modo impresión (blanco y negro):
+              <input id="printMode" type="checkbox"
+            /></label>
+          </div>
+        </section>
+        <section class="card" id="u21">
+          <h3>2.1 Secuencia</h3>
+          <p>
+            Ejercicios solo con primitivas (progresión de menor a mayor
+            complejidad).
+          </p>
+        </section>
+        <article class="card" id="e1">
+          <h3>Ejercicio 1 · Lita y sus lechuguitas</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar el concepto de secuencia para resolver
+                un recorrido sencillo utilizando únicamente primitivas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Lita debe recolectar todas las lechugas del
+                tablero. El programa deberá indicar las acciones necesarias para
+                completar el recorrido.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar lechuga</li>
+                </ul>
+              </details>
+              <div class="card-footer">
+                <div class="card-footer">
+                  <a class="pilas-btn" href="..." target="_blank">
+                    🔗 Abrir en Pilas Bloques
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 1"
+                class="scenario"
+                data-color="assets/ej01.png"
+                data-print="assets/ej01_print.png"
+                src="assets/ej01.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e2">
+          <h3>Ejercicio 2 · Lita y su pasión por los tomates</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar el concepto de secuencia de
+                instrucciones para construir un programa correcto utilizando
+                únicamente primitivas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Lita debe recolectar todos los tomates del
+                tablero. El programa deberá indicar las acciones necesarias para
+                que Lita recorra el tablero y recolecte todos los tomates.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar tomate</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 2</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 2"
+                class="scenario"
+                data-color="assets/ej02.png"
+                data-print="assets/ej02_print.png"
+                src="assets/ej02.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e3">
+          <h3>Ejercicio 3 · Duba tiene hambre</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Construir un programa secuencial correcto que
+                permita recorrer el tablero con cambios de dirección utilizando
+                únicamente primitivas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Duba debe recolectar todos los churrascos del
+                tablero. El programa deberá indicar las acciones necesarias para
+                que Duba pueda recoger toda su comida.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar churrasco</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 3</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 3"
+                class="scenario"
+                data-color="assets/ej03.png"
+                data-print="assets/ej03_print.png"
+                src="assets/ej03.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e4">
+          <h3>Ejercicio 4 · Chuy Futbolista</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar el concepto de secuencia en un
+                recorrido más amplio del tablero.
+              </p>
+              <p>
+                <b>Enunciado:</b> Chuy debe recolectar todas las pelotas del
+                tablero. El programa deberá indicar las acciones necesarias para
+                completar el recorrido correctamente.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar pelota</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 4</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 4"
+                class="scenario"
+                data-color="assets/ej04.png"
+                data-print="assets/ej04_print.png"
+                src="assets/ej04.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e5">
+          <h3>Ejercicio 5 · Capy y Guyrá, héroes del reciclado</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> complementario</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Construir un programa secuencial que permita
+                recorrer el tablero y recolectar todos los elementos utilizando
+                primitivas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Capy y Guyrá deben recolectar todas las latas
+                de la playa para mantener el espacio limpio. Analizá la
+                disposición del tablero antes de comenzar y diseñá un programa
+                que permita completar el recorrido correctamente.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar lata</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 5</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 5"
+                class="scenario"
+                data-color="assets/ej05.png"
+                data-print="assets/ej05_print.png"
+                src="assets/ej05.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e6">
+          <h3>Ejercicio 6 · Mánic, el observador</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> secuencia</span
+            ><span><b>Tipo:</b> complementario</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar el concepto de secuencia en un
+                recorrido más amplio del tablero utilizando únicamente
+                primitivas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Mánic debe observar todos los planetas del
+                tablero. Antes de comenzar, analizá el recorrido necesario y
+                organizá las instrucciones en el orden adecuado para cumplir el
+                objetivo.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Observar planeta</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 6</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 6"
+                class="scenario"
+                data-color="assets/ej06.png"
+                data-print="assets/ej06_print.png"
+                src="assets/ej06.png"
+              />
+            </div>
+          </div>
+        </article>
+        <section class="card" id="u22">
+          <h3>2.2 Procedimientos</h3>
+          <p>
+            Ejercicios que introducen y consolidan el uso de procedimientos para
+            organizar programas.
+          </p>
+        </section>
+        <article class="card" id="e7">
+          <h3>Ejercicio 7 · Chuy entrena y vuelve a su lugar</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Organizar un programa utilizando procedimientos
+                para estructurar las acciones de desplazamiento y juego.
+              </p>
+              <p>
+                <b>Enunciado:</b> Chuy quiere practicar antes del partido. Debe
+                avanzar hasta la pelota de fútbol y patearla, luego continuar
+                avanzando hasta la pelota de goma y rebotarla. Finalmente, debe
+                volver al lugar donde comenzó. Utilizá procedimientos para
+                organizar el programa.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Patear pelota de fútbol</li>
+                  <li>Rebotar pelota de goma</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 7</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 7"
+                class="scenario"
+                data-color="assets/ej07.jpeg"
+                data-print="assets/ej07_print.jpeg"
+                src="assets/ej07.jpeg"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e8">
+          <h3>Ejercicio 8 · Lita recargada</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar procedimientos para reutilizar
+                secuencias de acciones dentro de un mismo programa.
+              </p>
+              <p>
+                <b>Enunciado:</b> Lita debe recolectar todos los tomates del
+                tablero. El recorrido presenta tramos similares que pueden
+                organizarse mediante procedimientos. Creá uno o más
+                procedimientos que permitan estructurar el programa de manera
+                clara y reutilizable.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar tomate</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 8</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 8"
+                class="scenario"
+                data-color="assets/ej08.png"
+                data-print="assets/ej08_print.png"
+                src="assets/ej08.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e9">
+          <h3>Ejercicio 9 · Chuy vuelve por sus balones</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Diseñar un programa estructurado que combine
+                varios procedimientos para resolver un problema más amplio.
+              </p>
+              <p>
+                <b>Enunciado:</b> Chuy debe recolectar todas las pelotas del
+                tablero. El recorrido incluye distintas partes que pueden
+                organizarse en subtareas independientes. Definí los
+                procedimientos necesarios y utilizalos para construir un
+                programa claro y organizado.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar pelota</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 9</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 9"
+                class="scenario"
+                data-color="assets/ej09.png"
+                data-print="assets/ej09_print.png"
+                src="assets/ej09.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e10">
+          <h3>Ejercicio 10 · Capy y Guyrá vuelven a las andadas</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar el uso de procedimientos para organizar
+                un recorrido que presenta tramos repetidos dentro del tablero.
+              </p>
+              <p>
+                <b>Enunciado:</b> Capy y Guyrá deben recolectar todas las latas
+                de la playa. Además de las primitivas disponibles, deberás
+                definir al menos un procedimiento que permita agrupar acciones
+                repetidas o recorridos similares.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar lata</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 10</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 10"
+                class="scenario"
+                data-color="assets/ej10.png"
+                data-print="assets/ej10_print.png"
+                src="assets/ej10.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e11">
+          <h3>Ejercicio 11 · Mánic el reparador</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> principal</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Combinar procedimientos para resolver un
+                problema que requiere distintas etapas organizadas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Mánic debe reparar todos los telescopios del
+                tablero y luego observar las estrellas de su universo. Para
+                ello, deberás definir procedimientos que organicen cada etapa
+                del recorrido. Identificá las tareas que puedan agruparse y
+                construí un programa claro, estructurado y reutilizable.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Reparar telescopio</li>
+                  <li>Observar Estrella</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 11</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 11"
+                class="scenario"
+                data-color="assets/ej11.png"
+                data-print="assets/ej11_print.png"
+                src="assets/ej11.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e12">
+          <h3>Ejercicio 12 · Duba, el hambriento</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> complementario</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar procedimientos para organizar un
+                recorrido amplio que presenta acciones repetidas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Duba debe recolectar todos los churrascos del
+                tablero. Además de utilizar las primitivas disponibles, deberás
+                crear procedimientos que permitan organizar las acciones
+                repetidas del recorrido. Analizá la disposición antes de
+                comenzar y estructurá el programa de manera clara.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar churrasco</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 12</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 12"
+                class="scenario"
+                data-color="assets/ej12.png"
+                data-print="assets/ej12_print.png"
+                src="assets/ej12.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e13">
+          <h3>Ejercicio 13 · Yvoty fotógrafa de mariposas</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> complementario</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Aplicar procedimientos para organizar acciones
+                que se repiten a lo largo del recorrido.
+              </p>
+              <p>
+                <b>Enunciado:</b> Yvoty debe recolectar los celulares necesarios
+                para documentar a todas las mariposas del tablero. Deberás crear
+                procedimientos que agrupen acciones repetidas y luego
+                utilizarlos dentro del programa principal. Analizá el tablero
+                antes de comenzar y organizá la solución de manera estructurada.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar celular</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 13</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 13"
+                class="scenario"
+                data-color="assets/ej13.png"
+                data-print="assets/ej13_print.png"
+                src="assets/ej13.png"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="card" id="e14">
+          <h3>Ejercicio 14 · Mánic junta sus estrellas perdidas</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> procedimientos</span
+            ><span><b>Tipo:</b> complementario</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Introducir el uso de procedimientos para
+                organizar una secuencia de acciones repetidas.
+              </p>
+              <p>
+                <b>Enunciado:</b> Mánic debe observar todas las estrellas del
+                tablero. En este ejercicio, además de las primitivas
+                disponibles, deberás crear al menos un procedimiento que agrupe
+                acciones necesarias para completar el recorrido. Analizá el
+                tablero antes de comenzar y detectá si existen acciones que
+                puedan organizarse como subtareas.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Observar Estrella</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 14</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 14"
+                class="scenario"
+                data-color="assets/ej14.png"
+                data-print="assets/ej14_print.png"
+                src="assets/ej14.png"
+              />
+            </div>
+          </div>
+        </article>
+        <section class="card" id="u2int">
+          <h3>Integrador final</h3>
+          <p>Integra secuencia y procedimientos en un problema completo.</p>
+        </section>
+        <article class="card" id="e15">
+          <h3>Ejercicio 15 · Chuy, el super deportista</h3>
+          <div class="meta">
+            <span><b>Objetivo:</b> integrador</span
+            ><span><b>Tipo:</b> integrador</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p>
+                <b>Objetivo:</b> Diseñar procedimientos que permitan organizar
+                la recolección de distintos elementos siguiendo un orden
+                determinado.
+              </p>
+              <p>
+                <b>Enunciado:</b> Chuy debe recoger todos los elementos del
+                tablero y finalmente obtener el trofeo de super campeón. Para
+                lograrlo, deberás crear procedimientos que agrupen acciones
+                necesarias. Identificá tareas que puedan organizarse como
+                subtareas reutilizables y construí un programa claro y
+                estructurado.
+              </p>
+              <details>
+                <summary>Primitivas disponibles</summary>
+                <ul>
+                  <li>Mover a la derecha</li>
+                  <li>Mover a la izquierda</li>
+                  <li>Mover arriba</li>
+                  <li>Mover abajo</li>
+                  <li>Agarrar elemento correspondiente</li>
+                </ul>
+              </details>
+              <p><b>Link a Pilas Bloques: Ejercicio 15</b></p>
+            </div>
+            <div>
+              <img
+                alt="Escenario Ejercicio 15"
+                class="scenario"
+                data-color="assets/ej15.png"
+                data-print="assets/ej15_print.png"
+                src="assets/ej15.png"
+              />
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+    <script>
+      const toggle = document.getElementById("printMode");
+      const imgs = Array.from(document.querySelectorAll("img.scenario"));
+      function applyMode(isPrint) {
+        imgs.forEach((img) => {
+          img.src = isPrint ? img.dataset.print : img.dataset.color;
+        });
+      }
+      toggle.addEventListener("change", (e) => applyMode(e.target.checked));
+    </script>
+  </body>
+</html>
